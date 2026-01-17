@@ -1,0 +1,15 @@
+{
+  "id": "q22",
+  "order": 22,
+  "difficulty": "medium",
+  "title": "Third Transaction Per User",
+  "prompt": "Return each user_id with the amount of their third transaction by trans_time. Exclude users with fewer than 3 transactions.",
+  "schema": "Tables:\ntransactions(user_id, trans_time, amount)",
+  "hints": [
+    "Use ROW_NUMBER over each user, then filter rn = 3."
+  ],
+  "accepted_sql": [
+    "WITH x AS (SELECT user_id, trans_time, amount, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY trans_time) AS rn FROM transactions) SELECT user_id, amount FROM x WHERE rn = 3"
+  ]
+}
+

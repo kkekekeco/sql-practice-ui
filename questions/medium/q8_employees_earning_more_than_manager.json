@@ -1,0 +1,15 @@
+{
+  "id": "q8",
+  "order": 8,
+  "difficulty": "medium",
+  "title": "Employees Earning More Than Their Managers",
+  "prompt": "Return the names of employees whose salary is strictly greater than their manager's salary.",
+  "schema": "Tables:\nemployee(id, name, salary, manager_id)",
+  "hints": [
+    "Self-join employee to manager by manager_id."
+  ],
+  "accepted_sql": [
+    "SELECT e.name FROM employee e JOIN employee m ON m.id = e.manager_id WHERE e.salary > m.salary"
+  ]
+}
+

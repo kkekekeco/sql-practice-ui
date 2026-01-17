@@ -1,0 +1,15 @@
+{
+  "id": "q16",
+  "order": 16,
+  "difficulty": "easy",
+  "title": "High Salary Employees",
+  "prompt": "Return the employee names with salary strictly greater than 100000.",
+  "schema": "Tables:\nemployee(id, name, salary)",
+  "hints": [
+    "This is a simple filter on salary."
+  ],
+  "accepted_sql": [
+    "SELECT name FROM employee WHERE salary > 100000"
+  ]
+}
+

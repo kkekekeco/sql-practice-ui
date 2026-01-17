@@ -1,0 +1,16 @@
+{
+  "id": "q1",
+  "order": 1,
+  "difficulty": "easy",
+  "title": "Customers With No Orders",
+  "prompt": "Return all customers who have never placed an order.",
+  "schema": "Tables:\ncustomers(customer_id, name)\norders(order_id, customer_id, order_date)",
+  "hints": [
+    "Try a LEFT JOIN with a NULL filter, or a NOT EXISTS."
+  ],
+  "accepted_sql": [
+    "SELECT c.customer_id, c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+    "SELECT c.customer_id, c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)"
+  ]
+}
+

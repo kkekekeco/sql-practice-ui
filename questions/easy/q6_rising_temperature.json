@@ -1,0 +1,15 @@
+{
+  "id": "q6",
+  "order": 6,
+  "difficulty": "easy",
+  "title": "Rising Temperature",
+  "prompt": "Return the id values for dates where the temperature is higher than the previous day.",
+  "schema": "Tables:\nweather(id, record_date, temperature)",
+  "hints": [
+    "Self-join on record_date = previous day, or use LAG."
+  ],
+  "accepted_sql": [
+    "SELECT w1.id FROM weather w1 JOIN weather w2 ON w2.record_date = w1.record_date - INTERVAL '1 day' WHERE w1.temperature > w2.temperature"
+  ]
+}
+

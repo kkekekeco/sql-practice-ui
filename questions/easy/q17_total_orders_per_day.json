@@ -1,0 +1,15 @@
+{
+  "id": "q17",
+  "order": 17,
+  "difficulty": "easy",
+  "title": "Total Orders Per Day",
+  "prompt": "Return each order_date with the number of orders placed on that date.",
+  "schema": "Tables:\norders(order_id, order_date)",
+  "hints": [
+    "Group by order_date and count rows."
+  ],
+  "accepted_sql": [
+    "SELECT order_date, COUNT(*) AS order_count FROM orders GROUP BY order_date ORDER BY order_date"
+  ]
+}
+

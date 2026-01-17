@@ -1,0 +1,200 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "order": 1,
+      "title": "Customers With No Orders",
+      "prompt": "Return all customers who have never placed an order.",
+      "schema": "Tables:\ncustomers(customer_id, name)\norders(order_id, customer_id, order_date)",
+      "hints": [
+        "Try a LEFT JOIN with a NULL filter, or a NOT EXISTS."
+      ],
+      "accepted_sql": [
+        "SELECT c.customer_id, c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+        "SELECT c.customer_id, c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)"
+      ]
+    },
+    {
+      "id": "q2",
+      "order": 2,
+      "title": "Total Spend Per Customer",
+      "prompt": "Return each customer's total spend across all orders.",
+      "schema": "Tables:\ncustomers(customer_id, name)\norders(order_id, customer_id)\norder_items(order_id, product_id, quantity, unit_price)",
+      "hints": [
+        "Join orders to order_items, then group by customer."
+      ],
+      "accepted_sql": [
+        "SELECT c.customer_id, c.name, SUM(oi.quantity * oi.unit_price) AS total_spend FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id GROUP BY c.customer_id, c.name"
+      ]
+    },
+    {
+      "id": "q3",
+      "order": 3,
+      "title": "Top Product By Revenue",
+      "prompt": "Return the product_id with the highest total revenue.",
+      "schema": "Tables:\norder_items(order_id, product_id, quantity, unit_price)",
+      "hints": [
+        "Aggregate revenue per product, then order by revenue descending."
+      ],
+      "accepted_sql": [
+        "SELECT product_id FROM order_items GROUP BY product_id ORDER BY SUM(quantity * unit_price) DESC LIMIT 1"
+      ]
+    },
+    {
+      "id": "q4",
+      "order": 4,
+      "title": "Duplicate Emails",
+      "prompt": "Return all email values that appear more than once.",
+      "schema": "Tables:\nperson(id, email)",
+      "hints": [
+        "Group by email and filter with HAVING."
+      ],
+      "accepted_sql": [
+        "SELECT email FROM person GROUP BY email HAVING COUNT(*) > 1"
+      ]
+    },
+    {
+      "id": "q5",
+      "order": 5,
+      "title": "Customers Who Bought a Specific Product",
+      "prompt": "Return distinct customers who bought product_id = 1.",
+      "schema": "Tables:\norders(order_id, customer_id)\norder_items(order_id, product_id)",
+      "hints": [
+        "Join orders to order_items, then select distinct customer_id."
+      ],
+      "accepted_sql": [
+        "SELECT DISTINCT o.customer_id FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE oi.product_id = 1"
+      ]
+    },
+    {
+      "id": "q6",
+      "order": 6,
+      "title": "Rising Temperature",
+      "prompt": "Return the id values for dates where the temperature is higher than the previous day.",
+      "schema": "Tables:\nweather(id, record_date, temperature)",
+      "hints": [
+        "Self-join on record_date = previous day, or use LAG."
+      ],
+      "accepted_sql": [
+        "SELECT w1.id FROM weather w1 JOIN weather w2 ON w2.record_date = w1.record_date - INTERVAL '1 day' WHERE w1.temperature > w2.temperature"
+      ]
+    },
+    {
+      "id": "q7",
+      "order": 7,
+      "title": "Second Highest Salary",
+      "prompt": "Return the second highest distinct salary. If it does not exist, return NULL.",
+      "schema": "Tables:\nemployee(id, salary)",
+      "hints": [
+        "Use DISTINCT salaries and OFFSET 1, or DENSE_RANK."
+      ],
+      "accepted_sql": [
+        "SELECT (SELECT DISTINCT salary FROM employee ORDER BY salary DESC OFFSET 1 LIMIT 1) AS second_highest_salary"
+      ]
+    },
+    {
+      "id": "q8",
+      "order": 8,
+      "title": "Employees Earning More Than Their Managers",
+      "prompt": "Return the names of employees whose salary is strictly greater than their manager's salary.",
+      "schema": "Tables:\nemployee(id, name, salary, manager_id)",
+      "hints": [
+        "Self-join employee to manager by manager_id."
+      ],
+      "accepted_sql": [
+        "SELECT e.name FROM employee e JOIN employee m ON m.id = e.manager_id WHERE e.salary > m.salary"
+      ]
+    },
+    {
+      "id": "q9",
+      "order": 9,
+      "title": "Active Users in the Past 30 Days",
+      "prompt": "Return user_id values that had at least one activity in the last 30 days (inclusive).",
+      "schema": "Tables:\nactivity(user_id, activity_date)",
+      "hints": [
+        "Filter by date range and select distinct user_id."
+      ],
+      "accepted_sql": [
+        "SELECT DISTINCT user_id FROM activity WHERE activity_date >= CURRENT_DATE - INTERVAL '30 day'"
+      ]
+    },
+    {
+      "id": "q10",
+      "order": 10,
+      "title": "First and Last Order Per Customer",
+      "prompt": "Return each customer_id with their first_order_date and last_order_date.",
+      "schema": "Tables:\norders(order_id, customer_id, order_date)",
+      "hints": [
+        "Group by customer_id and use MIN/MAX on order_date."
+      ],
+      "accepted_sql": [
+        "SELECT customer_id, MIN(order_date) AS first_order_date, MAX(order_date) AS last_order_date FROM orders GROUP BY customer_id"
+      ]
+    },
+    {
+      "id": "q11",
+      "order": 11,
+      "title": "Customers Who Bought All Products",
+      "prompt": "Return customer_id values who have purchased every product in the products table.",
+      "schema": "Tables:\nproducts(product_id)\norders(order_id, customer_id)\norder_items(order_id, product_id)",
+      "hints": [
+        "Count distinct products per customer and compare to total products."
+      ],
+      "accepted_sql": [
+        "WITH total AS (SELECT COUNT(*) AS cnt FROM products) SELECT o.customer_id FROM orders o JOIN order_items oi ON oi.order_id = o.order_id GROUP BY o.customer_id HAVING COUNT(DISTINCT oi.product_id) = (SELECT cnt FROM total)"
+      ]
+    },
+    {
+      "id": "q12",
+      "order": 12,
+      "title": "Consecutive Logins",
+      "prompt": "Return user_id values who logged in on at least 3 consecutive days.",
+      "schema": "Tables:\nlogins(user_id, login_date)",
+      "hints": [
+        "Use row_number and date arithmetic trick, or LAG-based streak logic."
+      ],
+      "accepted_sql": [
+        "WITH d AS (SELECT DISTINCT user_id, login_date::date AS login_date FROM logins), x AS (SELECT user_id, login_date, login_date - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date)) * INTERVAL '1 day' AS grp FROM d) SELECT DISTINCT user_id FROM x GROUP BY user_id, grp HAVING COUNT(*) >= 3"
+      ]
+    },
+    {
+      "id": "q13",
+      "order": 13,
+      "title": "Department Top 3 Salaries",
+      "prompt": "Return employees who are in the top 3 salaries within their department (ties allowed).",
+      "schema": "Tables:\nemployee(id, name, salary, department_id)\ndepartment(id, name)",
+      "hints": [
+        "Use DENSE_RANK over (partition by department_id order by salary desc)."
+      ],
+      "accepted_sql": [
+        "WITH ranked AS (SELECT e.*, DENSE_RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS rnk FROM employee e) SELECT d.name AS department, r.name AS employee, r.salary FROM ranked r JOIN department d ON d.id = r.department_id WHERE r.rnk <= 3 ORDER BY d.name, r.salary DESC"
+      ]
+    },
+    {
+      "id": "q14",
+      "order": 14,
+      "title": "Median Salary",
+      "prompt": "Return the median salary across all employees (for even counts, return the average of the two middle salaries).",
+      "schema": "Tables:\nemployee(id, salary)",
+      "hints": [
+        "Order salaries and use percentiles if supported; otherwise use window functions with row numbers."
+      ],
+      "accepted_sql": [
+        "WITH s AS (SELECT salary, ROW_NUMBER() OVER (ORDER BY salary) AS rn, COUNT(*) OVER () AS cnt FROM employee) SELECT AVG(salary)::numeric AS median_salary FROM s WHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)"
+      ]
+    },
+    {
+      "id": "q15",
+      "order": 15,
+      "title": "Retention: Next-Day Return",
+      "prompt": "For each install_date, return the fraction of users who returned the day after installation.",
+      "schema": "Tables:\ninstalls(user_id, install_date)\nactivity(user_id, activity_date)",
+      "hints": [
+        "Left join installs to activity on install_date + 1 day and compute ratio."
+      ],
+      "accepted_sql": [
+        "WITH cohort AS (SELECT user_id, install_date::date AS install_date FROM installs), returned AS (SELECT DISTINCT c.install_date, c.user_id FROM cohort c JOIN activity a ON a.user_id = c.user_id AND a.activity_date::date = c.install_date + INTERVAL '1 day') SELECT c.install_date, (COUNT(DISTINCT r.user_id)::numeric / COUNT(DISTINCT c.user_id)) AS next_day_retention FROM cohort c LEFT JOIN returned r ON r.install_date = c.install_date AND r.user_id = c.user_id GROUP BY c.install_date ORDER BY c.install_date"
+      ]
+    }
+  ]
+}

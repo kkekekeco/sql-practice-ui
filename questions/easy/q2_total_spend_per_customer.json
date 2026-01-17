@@ -1,0 +1,15 @@
+{
+  "id": "q2",
+  "order": 2,
+  "difficulty": "easy",
+  "title": "Total Spend Per Customer",
+  "prompt": "Return each customer's total spend across all orders.",
+  "schema": "Tables:\ncustomers(customer_id, name)\norders(order_id, customer_id)\norder_items(order_id, product_id, quantity, unit_price)",
+  "hints": [
+    "Join orders to order_items, then group by customer."
+  ],
+  "accepted_sql": [
+    "SELECT c.customer_id, c.name, SUM(oi.quantity * oi.unit_price) AS total_spend FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id GROUP BY c.customer_id, c.name"
+  ]
+}
+

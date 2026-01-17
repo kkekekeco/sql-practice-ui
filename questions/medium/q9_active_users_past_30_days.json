@@ -1,0 +1,15 @@
+{
+  "id": "q9",
+  "order": 9,
+  "difficulty": "medium",
+  "title": "Active Users in the Past 30 Days",
+  "prompt": "Return user_id values that had at least one activity in the last 30 days (inclusive).",
+  "schema": "Tables:\nactivity(user_id, activity_date)",
+  "hints": [
+    "Filter by date range and select distinct user_id."
+  ],
+  "accepted_sql": [
+    "SELECT DISTINCT user_id FROM activity WHERE activity_date >= CURRENT_DATE - INTERVAL '30 day'"
+  ]
+}
+

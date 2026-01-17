@@ -1,0 +1,15 @@
+{
+  "id": "q21",
+  "order": 21,
+  "difficulty": "medium",
+  "title": "Running Balance",
+  "prompt": "Return each transaction with a running balance per user ordered by trans_time.",
+  "schema": "Tables:\ntransactions(user_id, trans_time, amount)",
+  "hints": [
+    "Use SUM(amount) OVER (PARTITION BY user_id ORDER BY trans_time)."
+  ],
+  "accepted_sql": [
+    "SELECT user_id, trans_time, amount, SUM(amount) OVER (PARTITION BY user_id ORDER BY trans_time) AS running_balance FROM transactions"
+  ]
+}
+

@@ -1,0 +1,15 @@
+{
+  "id": "q5",
+  "order": 5,
+  "difficulty": "easy",
+  "title": "Customers Who Bought a Specific Product",
+  "prompt": "Return distinct customers who bought product_id = 1.",
+  "schema": "Tables:\norders(order_id, customer_id)\norder_items(order_id, product_id)",
+  "hints": [
+    "Join orders to order_items, then select distinct customer_id."
+  ],
+  "accepted_sql": [
+    "SELECT DISTINCT o.customer_id FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE oi.product_id = 1"
+  ]
+}
+

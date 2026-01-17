@@ -1,0 +1,15 @@
+{
+  "id": "q25",
+  "order": 25,
+  "difficulty": "hard",
+  "title": "Sessionize Events (30-Min Gap)",
+  "prompt": "Assign each event to a session per user. A new session starts when the gap from the previous event is greater than 30 minutes. Return user_id, event_time, and session_number starting from 1.",
+  "schema": "Tables:\nevents(user_id, event_time)",
+  "hints": [
+    "Use LAG to detect gaps, then cumulative SUM to create a session number."
+  ],
+  "accepted_sql": [
+    "WITH x AS (SELECT user_id, event_time, CASE WHEN LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time) IS NULL THEN 1 WHEN event_time - LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time) > INTERVAL '30 minutes' THEN 1 ELSE 0 END AS is_new FROM events) SELECT user_id, event_time, SUM(is_new) OVER (PARTITION BY user_id ORDER BY event_time) AS session_number FROM x ORDER BY user_id, event_time"
+  ]
+}
+

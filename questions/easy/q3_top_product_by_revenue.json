@@ -1,0 +1,15 @@
+{
+  "id": "q3",
+  "order": 3,
+  "difficulty": "easy",
+  "title": "Top Product By Revenue",
+  "prompt": "Return the product_id with the highest total revenue.",
+  "schema": "Tables:\norder_items(order_id, product_id, quantity, unit_price)",
+  "hints": [
+    "Aggregate revenue per product, then order by revenue descending."
+  ],
+  "accepted_sql": [
+    "SELECT product_id FROM order_items GROUP BY product_id ORDER BY SUM(quantity * unit_price) DESC LIMIT 1"
+  ]
+}
+

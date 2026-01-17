@@ -1,0 +1,15 @@
+{
+  "id": "q14",
+  "order": 14,
+  "difficulty": "hard",
+  "title": "Median Salary",
+  "prompt": "Return the median salary across all employees (for even counts, return the average of the two middle salaries).",
+  "schema": "Tables:\nemployee(id, salary)",
+  "hints": [
+    "Order salaries and use window functions with row numbers."
+  ],
+  "accepted_sql": [
+    "WITH s AS (SELECT salary, ROW_NUMBER() OVER (ORDER BY salary) AS rn, COUNT(*) OVER () AS cnt FROM employee) SELECT AVG(salary)::numeric AS median_salary FROM s WHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)"
+  ]
+}
+

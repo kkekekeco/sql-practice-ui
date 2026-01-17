@@ -1,0 +1,15 @@
+{
+  "id": "q13",
+  "order": 13,
+  "difficulty": "hard",
+  "title": "Department Top 3 Salaries",
+  "prompt": "Return employees who are in the top 3 salaries within their department (ties allowed).",
+  "schema": "Tables:\nemployee(id, name, salary, department_id)\ndepartment(id, name)",
+  "hints": [
+    "Use DENSE_RANK over (partition by department_id order by salary desc)."
+  ],
+  "accepted_sql": [
+    "WITH ranked AS (SELECT e.*, DENSE_RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS rnk FROM employee e) SELECT d.name AS department, r.name AS employee, r.salary FROM ranked r JOIN department d ON d.id = r.department_id WHERE r.rnk <= 3 ORDER BY d.name, r.salary DESC"
+  ]
+}
+

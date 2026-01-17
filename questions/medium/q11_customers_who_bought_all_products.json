@@ -1,0 +1,15 @@
+{
+  "id": "q11",
+  "order": 11,
+  "difficulty": "medium",
+  "title": "Customers Who Bought All Products",
+  "prompt": "Return customer_id values who have purchased every product in the products table.",
+  "schema": "Tables:\nproducts(product_id)\norders(order_id, customer_id)\norder_items(order_id, product_id)",
+  "hints": [
+    "Count distinct products per customer and compare to total products."
+  ],
+  "accepted_sql": [
+    "WITH total AS (SELECT COUNT(*) AS cnt FROM products) SELECT o.customer_id FROM orders o JOIN order_items oi ON oi.order_id = o.order_id GROUP BY o.customer_id HAVING COUNT(DISTINCT oi.product_id) = (SELECT cnt FROM total)"
+  ]
+}
+

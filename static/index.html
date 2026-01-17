@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Practice</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="panel left">
+        <div class="panel-header">
+          <div class="title">SQL Practice</div>
+          <label class="select">
+            <span class="select-label">Question</span>
+            <select id="questionSelect"></select>
+          </label>
+        </div>
+        <div class="question">
+          <div class="question-title" id="questionTitle"></div>
+          <div class="question-section">
+            <div class="section-label">Prompt</div>
+            <pre class="section-body" id="questionPrompt"></pre>
+          </div>
+          <div class="question-section">
+            <div class="section-label">Schema</div>
+            <pre class="section-body" id="questionSchema"></pre>
+          </div>
+          <div class="question-section" id="hintsSection">
+            <div class="section-label">Hints</div>
+            <ul class="hints" id="questionHints"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="panel right">
+        <div class="panel-header">
+          <div class="title">Your SQL</div>
+          <div class="actions">
+            <button id="resetBtn" class="btn secondary" type="button">Reset</button>
+            <button id="submitBtn" class="btn primary" type="button">Show the Right Answer</button>
+          </div>
+        </div>
+        <textarea id="sqlInput" class="editor" spellcheck="false" placeholder="Write your SQL here..."></textarea>
+        <pre id="result" class="result hidden"></pre>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

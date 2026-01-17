@@ -1,0 +1,15 @@
+{
+  "id": "q7",
+  "order": 7,
+  "difficulty": "medium",
+  "title": "Second Highest Salary",
+  "prompt": "Return the second highest distinct salary. If it does not exist, return NULL.",
+  "schema": "Tables:\nemployee(id, salary)",
+  "hints": [
+    "Use DISTINCT salaries and OFFSET 1, or DENSE_RANK."
+  ],
+  "accepted_sql": [
+    "SELECT (SELECT DISTINCT salary FROM employee ORDER BY salary DESC OFFSET 1 LIMIT 1) AS second_highest_salary"
+  ]
+}
+

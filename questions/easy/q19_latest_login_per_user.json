@@ -1,0 +1,15 @@
+{
+  "id": "q19",
+  "order": 19,
+  "difficulty": "easy",
+  "title": "Latest Login Per User",
+  "prompt": "Return each user_id with their latest login timestamp.",
+  "schema": "Tables:\nlogins(user_id, login_at)",
+  "hints": [
+    "Group by user_id and take MAX(login_at)."
+  ],
+  "accepted_sql": [
+    "SELECT user_id, MAX(login_at) AS latest_login_at FROM logins GROUP BY user_id"
+  ]
+}
+

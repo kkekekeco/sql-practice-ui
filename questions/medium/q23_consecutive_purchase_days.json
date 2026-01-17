@@ -1,0 +1,15 @@
+{
+  "id": "q23",
+  "order": 23,
+  "difficulty": "medium",
+  "title": "Customers With Consecutive Purchase Days",
+  "prompt": "Return customer_id values that made purchases on two consecutive days at least once.",
+  "schema": "Tables:\npurchases(customer_id, purchase_date)",
+  "hints": [
+    "Compare each purchase_date to the previous one using LAG."
+  ],
+  "accepted_sql": [
+    "WITH x AS (SELECT customer_id, purchase_date::date AS purchase_date, LAG(purchase_date::date) OVER (PARTITION BY customer_id ORDER BY purchase_date::date) AS prev_date FROM purchases) SELECT DISTINCT customer_id FROM x WHERE purchase_date = prev_date + INTERVAL '1 day'"
+  ]
+}
+

@@ -1,0 +1,15 @@
+{
+  "id": "q18",
+  "order": 18,
+  "difficulty": "easy",
+  "title": "Products Never Sold",
+  "prompt": "Return all products that have never appeared in order_items.",
+  "schema": "Tables:\nproducts(product_id, name)\norder_items(order_id, product_id)",
+  "hints": [
+    "Use a LEFT JOIN to order_items and filter NULL, or use NOT EXISTS."
+  ],
+  "accepted_sql": [
+    "SELECT p.product_id, p.name FROM products p LEFT JOIN order_items oi ON oi.product_id = p.product_id WHERE oi.product_id IS NULL"
+  ]
+}
+

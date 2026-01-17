@@ -1,0 +1,15 @@
+{
+  "id": "q12",
+  "order": 12,
+  "difficulty": "hard",
+  "title": "Consecutive Logins",
+  "prompt": "Return user_id values who logged in on at least 3 consecutive days.",
+  "schema": "Tables:\nlogins(user_id, login_date)",
+  "hints": [
+    "Use row_number and date arithmetic trick, or LAG-based streak logic."
+  ],
+  "accepted_sql": [
+    "WITH d AS (SELECT DISTINCT user_id, login_date::date AS login_date FROM logins), x AS (SELECT user_id, login_date, login_date - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date)) * INTERVAL '1 day' AS grp FROM d) SELECT DISTINCT user_id FROM x GROUP BY user_id, grp HAVING COUNT(*) >= 3"
+  ]
+}
+

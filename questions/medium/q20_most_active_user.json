@@ -1,0 +1,15 @@
+{
+  "id": "q20",
+  "order": 20,
+  "difficulty": "medium",
+  "title": "Most Active User",
+  "prompt": "Return the user_id with the highest number of messages.",
+  "schema": "Tables:\nmessages(message_id, user_id, sent_at)",
+  "hints": [
+    "Count messages per user_id and take the maximum."
+  ],
+  "accepted_sql": [
+    "SELECT user_id FROM messages GROUP BY user_id ORDER BY COUNT(*) DESC LIMIT 1"
+  ]
+}
+

@@ -1,0 +1,15 @@
+{
+  "id": "q4",
+  "order": 4,
+  "difficulty": "easy",
+  "title": "Duplicate Emails",
+  "prompt": "Return all email values that appear more than once.",
+  "schema": "Tables:\nperson(id, email)",
+  "hints": [
+    "Group by email and filter with HAVING."
+  ],
+  "accepted_sql": [
+    "SELECT email FROM person GROUP BY email HAVING COUNT(*) > 1"
+  ]
+}
+

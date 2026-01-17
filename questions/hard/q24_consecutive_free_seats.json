@@ -1,0 +1,15 @@
+{
+  "id": "q24",
+  "order": 24,
+  "difficulty": "hard",
+  "title": "Consecutive Free Seats",
+  "prompt": "Return seat ids that are part of any run of at least 3 consecutive free seats.",
+  "schema": "Tables:\nseats(id, free)",
+  "hints": [
+    "Use LAG/LEAD to detect triples, or gaps-and-islands to find free runs."
+  ],
+  "accepted_sql": [
+    "WITH x AS (SELECT id, free, LAG(free, 1) OVER (ORDER BY id) AS prev1, LAG(free, 2) OVER (ORDER BY id) AS prev2, LEAD(free, 1) OVER (ORDER BY id) AS next1, LEAD(free, 2) OVER (ORDER BY id) AS next2 FROM seats) SELECT id FROM x WHERE free = 1 AND ((prev1 = 1 AND prev2 = 1) OR (prev1 = 1 AND next1 = 1) OR (next1 = 1 AND next2 = 1)) ORDER BY id"
+  ]
+}
+

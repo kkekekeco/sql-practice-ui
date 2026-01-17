@@ -1,0 +1,15 @@
+{
+  "id": "q15",
+  "order": 15,
+  "difficulty": "hard",
+  "title": "Retention: Next-Day Return",
+  "prompt": "For each install_date, return the fraction of users who returned the day after installation.",
+  "schema": "Tables:\ninstalls(user_id, install_date)\nactivity(user_id, activity_date)",
+  "hints": [
+    "Left join installs to activity on install_date + 1 day and compute ratio."
+  ],
+  "accepted_sql": [
+    "WITH cohort AS (SELECT user_id, install_date::date AS install_date FROM installs), returned AS (SELECT DISTINCT c.install_date, c.user_id FROM cohort c JOIN activity a ON a.user_id = c.user_id AND a.activity_date::date = c.install_date + INTERVAL '1 day') SELECT c.install_date, (COUNT(DISTINCT r.user_id)::numeric / COUNT(DISTINCT c.user_id)) AS next_day_retention FROM cohort c LEFT JOIN returned r ON r.install_date = c.install_date AND r.user_id = c.user_id GROUP BY c.install_date ORDER BY c.install_date"
+  ]
+}
+

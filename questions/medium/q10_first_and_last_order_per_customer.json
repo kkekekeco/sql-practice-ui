@@ -1,0 +1,15 @@
+{
+  "id": "q10",
+  "order": 10,
+  "difficulty": "medium",
+  "title": "First and Last Order Per Customer",
+  "prompt": "Return each customer_id with their first_order_date and last_order_date.",
+  "schema": "Tables:\norders(order_id, customer_id, order_date)",
+  "hints": [
+    "Group by customer_id and use MIN/MAX on order_date."
+  ],
+  "accepted_sql": [
+    "SELECT customer_id, MIN(order_date) AS first_order_date, MAX(order_date) AS last_order_date FROM orders GROUP BY customer_id"
+  ]
+}
+
